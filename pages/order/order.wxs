@@ -1,0 +1,24 @@
+/**
+ * 订单列表页 - WXS 辅助函数
+ * 用于在 WXML 模板中调用工具方法
+ */
+
+/**
+ * 获取订单状态对应的样式类名
+ * @param {string} status - 订单状态
+ * @returns {string} CSS 类名
+ */
+function getStatusClass(status) {
+  var classMap = {
+    '待支付': 'status-pending',
+    '制作中': 'status-making',
+    '待取餐': 'status-ready',
+    '已完成': 'status-done',
+    '已取消': 'status-cancelled'
+  }
+  return classMap[status] || ''
+}
+
+module.exports = {
+  getStatusClass: getStatusClass
+}

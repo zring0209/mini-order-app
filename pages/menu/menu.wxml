@@ -1,0 +1,269 @@
+<!--
+  菜单页 - 页面结构
+  搜索栏 / 筛选标签 / 左侧分类 + 右侧商品列表 / 底部购物车栏
+-->
+
+<view class="page-menu">
+
+  <!-- ==================== 顶部搜索栏 ==================== -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索你想要的奶茶"
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+      <view
+        class="search-clear"
+        wx:if="{{searchKeyword}}"
+        bindtap="onSearchClear"
+      >
+        <text class="clear-icon">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 筛选标签栏 ==================== -->
+  <view class="filter-tags">
+    <scroll-view class="filter-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="filter-tags-inner">
+        <view
+          class="filter-tag {{currentTag === item ? 'active' : ''}}"
+          wx:for="{{filterTags}}"
+          wx:key="*this"
+          data-tag="{{item}}"
+          bindtap="onFilterTagTap"
+        >
+          <text class="filter-tag-text">{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ==================== 搜索结果模式 ==================== -->
+  <block wx:if="{{isSearching}}">
+    <scroll-view class="search-result-section" scroll-y="{{true}}">
+      <view class="search-result-header">
+        <text class="search-result-title">
+          {{currentTag === '全部' ? '搜索结果' : currentTag}}
+        </text>
+        <text class="search-result-count">共 {{searchResults.length}} 款</text>
+      </view>
+      <view class="search-result-list" wx:if="{{searchResults.length > 0}}">
+        <view
+          class="menu-product-card search-mode"
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+        >
+          <!-- 商品图片 -->
+          <view class="product-image-wrap" bindtap="onProductTap" data-id="{{item.id}}">
+            <image
+              class="product-image"
+              src="{{item.image}}"
+              mode="aspectFill"
+              lazy-load="{{true}}"
+            />
+            <view class="tag-new" wx:if="{{item.tags[0] === '新品'}}">新品</view>
+          </view>
+          <!-- 商品信息 -->
+          <view class="product-info">
+            <text class="product-name ellipsis" bindtap="onProductTap" data-id="{{item.id}}">{{item.name}}</text>
+            <text class="product-desc ellipsis" bindtap="onProductTap" data-id="{{item.id}}">{{item.description}}</text>
+            <view class="product-meta">
+              <text class="product-sales">月售{{item.salesCount > 9999 ? (item.salesCount / 10000).toFixed(1) + 'w' : item.salesCount}}</text>
+              <view class="product-tags">
+                <text class="product-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+              </view>
+            </view>
+            <view class="product-bottom">
+              <view class="product-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-num">{{item.price}}</text>
+              </view>
+              <!-- 加购区域 -->
+              <view class="product-cart-action">
+                <view
+                  class="decrease-btn"
+                  wx:if="{{cartProductCounts[item.id] > 0}}"
+                  data-id="{{item.id}}"
+                  catchtap="onDecreaseCart"
+                >
+                  <text class="decrease-icon">-</text>
+                </view>
+                <text class="cart-count" wx:if="{{cartProductCounts[item.id] > 0}}">{{cartProductCounts[item.id]}}</text>
+                <view
+                  class="add-btn {{addingProductId === item.id ? 'adding' : ''}}"
+                  data-id="{{item.id}}"
+                  catchtap="onAddCart"
+                >
+                  <text class="add-btn-icon">+</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 搜索无结果 -->
+      <view class="empty-result" wx:else>
+        <text class="empty-icon">🧋</text>
+        <text class="empty-text">没有找到相关商品</text>
+        <text class="empty-hint">换个关键词试试吧</text>
+      </view>
+    </scroll-view>
+  </block>
+
+  <!-- ==================== 分类+商品列表模式 ==================== -->
+  <block wx:else>
+    <view class="menu-main">
+      <!-- 左侧分类导航 -->
+      <scroll-view
+        class="category-sidebar"
+        scroll-y="{{true}}"
+        scroll-into-view="cat-{{currentCategoryIndex}}"
+        scroll-with-animation="{{true}}"
+      >
+        <view
+          class="category-item {{currentCategoryIndex === index ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          id="cat-{{index}}"
+          data-index="{{index}}"
+          data-id="{{item.id}}"
+          bindtap="onCategoryTap"
+        >
+          <image
+            class="category-icon-img"
+            src="{{item.icon}}"
+            mode="aspectFit"
+            wx:if="{{item.icon}}"
+          />
+          <text class="category-icon-text" wx:else>{{item.name[0]}}</text>
+          <text class="category-name">{{item.name}}</text>
+          <view class="category-active-bar" wx:if="{{currentCategoryIndex === index}}"></view>
+        </view>
+      </scroll-view>
+
+      <!-- 右侧商品列表 -->
+      <scroll-view
+        class="product-list"
+        scroll-y="{{true}}"
+        scroll-into-view="{{scrollIntoCategory}}"
+        scroll-with-animation="{{true}}"
+        bindscroll="onProductScroll"
+      >
+        <block wx:for="{{categories}}" wx:key="id" wx:for-item="category">
+          <view class="product-section" id="category-{{category.id}}">
+            <!-- 分类标题 -->
+            <view class="product-section-title">
+              <text class="section-title-text">{{category.name}}</text>
+            </view>
+            <!-- 商品列表 -->
+            <view
+              class="menu-product-card"
+              wx:for="{{categoryProducts[category.id]}}"
+              wx:key="id"
+              wx:for-item="product"
+              data-id="{{product.id}}"
+            >
+              <!-- 商品图片 -->
+              <view class="product-image-wrap" bindtap="onProductTap" data-id="{{product.id}}">
+                <image
+                  class="product-image"
+                  src="{{product.image}}"
+                  mode="aspectFill"
+                  lazy-load="{{true}}"
+                />
+                <view class="tag-new" wx:if="{{product.tags[0] === '新品'}}">新品</view>
+                <!-- 售罄标记 -->
+                <view class="tag-sold-out" wx:if="{{!product.isAvailable}}">售罄</view>
+              </view>
+              <!-- 商品信息 -->
+              <view class="product-info">
+                <text class="product-name ellipsis" bindtap="onProductTap" data-id="{{product.id}}">{{product.name}}</text>
+                <text class="product-desc ellipsis" bindtap="onProductTap" data-id="{{product.id}}">{{product.description}}</text>
+                <view class="product-meta">
+                  <text class="product-sales">月售{{product.salesCount > 9999 ? (product.salesCount / 10000).toFixed(1) + 'w' : product.salesCount}}</text>
+                  <view class="product-tags">
+                    <text class="product-tag" wx:for="{{product.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+                  </view>
+                </view>
+                <view class="product-bottom">
+                  <view class="product-price">
+                    <text class="price-symbol">¥</text>
+                    <text class="price-num">{{product.price}}</text>
+                  </view>
+                  <!-- 加购区域（售罄商品不显示） -->
+                  <view class="product-cart-action" wx:if="{{product.isAvailable}}">
+                    <view
+                      class="decrease-btn"
+                      wx:if="{{cartProductCounts[product.id] > 0}}"
+                      data-id="{{product.id}}"
+                      catchtap="onDecreaseCart"
+                    >
+                      <text class="decrease-icon">-</text>
+                    </view>
+                    <text class="cart-count" wx:if="{{cartProductCounts[product.id] > 0}}">{{cartProductCounts[product.id]}}</text>
+                    <view
+                      class="add-btn {{addingProductId === product.id ? 'adding' : ''}}"
+                      data-id="{{product.id}}"
+                      catchtap="onAddCart"
+                    >
+                      <text class="add-btn-icon">+</text>
+                    </view>
+                  </view>
+                  <text class="sold-out-text" wx:else>暂不可售</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <!-- 底部占位 -->
+        <view class="product-list-bottom"></view>
+      </scroll-view>
+    </view>
+  </block>
+
+  <!-- ==================== 底部购物车悬浮栏 ==================== -->
+  <view class="cart-bar safe-area-bottom">
+    <view class="cart-bar-inner">
+      <!-- 购物车图标 -->
+      <view class="cart-bar-icon-wrap">
+        <view class="cart-bar-icon">
+          <text class="cart-bar-icon-text">🛒</text>
+        </view>
+        <view class="cart-bar-badge" wx:if="{{cartCount > 0}}">
+          <text class="cart-bar-badge-text">{{cartCount > 99 ? '99+' : cartCount}}</text>
+        </view>
+      </view>
+      <!-- 价格 -->
+      <view class="cart-bar-price" wx:if="{{cartCount > 0}}">
+        <text class="cart-bar-symbol">¥</text>
+        <text class="cart-bar-total">{{cartTotal}}</text>
+      </view>
+      <text class="cart-bar-hint" wx:else>未选购商品</text>
+      <!-- 配送费提示 -->
+      <text class="cart-bar-delivery" wx:if="{{cartCount > 0}}">另需配送费¥0</text>
+      <!-- 去结算按钮 -->
+      <view
+        class="cart-bar-btn {{cartCount > 0 ? 'active' : ''}}"
+        catchtap="onGoCheckout"
+      >
+        <text class="cart-bar-btn-text">去结算</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+</view>

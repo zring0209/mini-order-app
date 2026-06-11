@@ -1,0 +1,551 @@
+/**
+ * 购物车页 - 页面样式
+ *
+ * 设计风格：对标喜茶/霸王茶姬
+ * - 商品项卡片式布局，圆角阴影
+ * - 数量选择器圆形按钮
+ * - 左滑删除效果
+ * - 底部安全区适配
+ * - 空状态居中引导
+ * - 价格汇总区清晰层次
+ */
+
+/* ==================== 页面容器 ==================== */
+.page-cart {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== 空状态 ==================== */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 60rpx;
+}
+
+.empty-icon-wrap {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background-color: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.empty-cart-icon {
+  font-size: 80rpx;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999999;
+  margin-bottom: 48rpx;
+}
+
+.empty-btn {
+  height: 88rpx;
+  padding: 0 64rpx;
+  border-radius: 44rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-btn:active {
+  opacity: 0.85;
+}
+
+.empty-btn-text {
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ==================== 顶部标题栏 ==================== */
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.cart-header-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.cart-clear-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 24rpx;
+  background-color: #f7f7f7;
+}
+
+.cart-clear-btn:active {
+  background-color: #eeeeee;
+}
+
+.cart-clear-icon {
+  font-size: 24rpx;
+}
+
+.cart-clear-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* ==================== 购物车商品列表 ==================== */
+.cart-list {
+  flex: 1;
+  padding: 16rpx 24rpx;
+  overflow-y: auto;
+}
+
+/* ==================== 商品项 ==================== */
+.cart-item {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+/* 删除动画 */
+.cart-item.removing {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* 滑动状态 */
+.cart-item.swiped .cart-item-content {
+  transform: translateX(-140rpx);
+  transition: transform 0.3s ease;
+}
+
+/* 商品内容区 */
+.cart-item-content {
+  display: flex;
+  flex: 1;
+  padding: 24rpx;
+  transition: transform 0.3s ease;
+  min-width: 0;
+}
+
+/* 商品图片 */
+.cart-item-image-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #f5f5f5;
+}
+
+.cart-item-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品信息 */
+.cart-item-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cart-item-spec {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-item-extra {
+  font-size: 22rpx;
+  color: #ff6b35;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 商品底部：价格 + 数量 */
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.cart-item-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.item-price-symbol {
+  font-size: 22rpx;
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.item-price-value {
+  font-size: 32rpx;
+  color: #ff6b35;
+  font-weight: 800;
+}
+
+/* ==================== 数量选择器 ==================== */
+.cart-quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cart-qty-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.cart-qty-btn:active {
+  transform: scale(0.9);
+}
+
+.minus-btn {
+  background-color: #f5f5f5;
+  border: 2rpx solid #e0e0e0;
+}
+
+.qty-btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1;
+}
+
+.plus-btn {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 53, 0.3);
+}
+
+.plus-btn .qty-btn-text {
+  color: #ffffff;
+}
+
+.cart-qty-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  min-width: 40rpx;
+  text-align: center;
+}
+
+/* ==================== 滑动删除按钮 ==================== */
+.cart-item-delete {
+  width: 140rpx;
+  height: 100%;
+  background-color: #ff4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: absolute;
+  right: -140rpx;
+  top: 0;
+  bottom: 0;
+}
+
+.cart-item.swiped .cart-item-delete {
+  right: 0;
+}
+
+.delete-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==================== 优惠券区域 ==================== */
+.coupon-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.coupon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coupon-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.coupon-icon {
+  font-size: 32rpx;
+}
+
+.coupon-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.coupon-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.coupon-value {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.coupon-value.placeholder {
+  color: #999999;
+  font-weight: 400;
+}
+
+.coupon-arrow {
+  font-size: 24rpx;
+  color: #cccccc;
+}
+
+/* ==================== 价格汇总区 ==================== */
+.price-summary {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.summary-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.summary-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.discount-label {
+  color: #ff6b35;
+}
+
+.discount-value {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.summary-divider {
+  height: 1rpx;
+  background-color: #f0f0f0;
+  margin: 16rpx 0;
+}
+
+.total-row {
+  padding: 8rpx 0 0;
+}
+
+.summary-total-label {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.summary-total-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-symbol {
+  font-size: 26rpx;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.total-value {
+  font-size: 40rpx;
+  color: #ff6b35;
+  font-weight: 800;
+}
+
+/* 列表底部占位 */
+.cart-list-bottom {
+  height: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+/* ==================== 底部结算栏 ==================== */
+.cart-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  background-color: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.cart-bottom-inner {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  gap: 16rpx;
+}
+
+/* 全选 */
+.select-all-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.select-all-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #dddddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.select-all-check.checked {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  border-color: transparent;
+}
+
+.check-icon {
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.select-all-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 合计金额 */
+.bottom-total {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+}
+
+.bottom-total-label {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.bottom-total-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.bottom-total-symbol {
+  font-size: 24rpx;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.bottom-total-value {
+  font-size: 36rpx;
+  color: #ff6b35;
+  font-weight: 800;
+}
+
+/* 去结算按钮 */
+.checkout-btn {
+  height: 80rpx;
+  padding: 0 48rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 53, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.checkout-btn:active {
+  opacity: 0.85;
+}
+
+.checkout-btn.disabled {
+  opacity: 0.6;
+}
+
+.checkout-btn-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 700;
+}

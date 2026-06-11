@@ -1,0 +1,8 @@
+/**
+ * 菜单页 - 页面配置
+ * 导航栏标题、自定义导航栏
+ */
+{
+  "navigationBarTitleText": "点单",
+  "usingComponents": {}
+}

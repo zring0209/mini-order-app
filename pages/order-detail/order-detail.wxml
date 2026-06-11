@@ -1,0 +1,220 @@
+<!--
+  订单详情页 - 模板
+  订单状态 + 取餐码 + 进度条 + 商品详情 + 价格明细 + 操作按钮
+-->
+
+<view class="detail-page">
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{order}}">
+    <!-- ==================== 顶部状态区域 ==================== -->
+    <view class="status-header status-bg-{{status}}">
+      <!-- 状态图标 -->
+      <view class="status-icon-wrap">
+        <text class="status-emoji" wx:if="{{status === '待支付'}}">&#x1F4B3;</text>
+        <text class="status-emoji" wx:elif="{{status === '制作中'}}">&#x2615;</text>
+        <text class="status-emoji" wx:elif="{{status === '待取餐'}}">&#x2705;</text>
+        <text class="status-emoji" wx:elif="{{status === '已完成'}}">&#x1F389;</text>
+        <text class="status-emoji" wx:elif="{{status === '已取消'}}">&#x274C;</text>
+      </view>
+      <!-- 状态文字 -->
+      <view class="status-text-wrap">
+        <text class="status-title">{{status}}</text>
+        <text class="status-desc" wx:if="{{status === '待支付'}}">请尽快完成支付</text>
+        <text class="status-desc" wx:elif="{{status === '制作中'}}">您的饮品正在精心制作中</text>
+        <text class="status-desc" wx:elif="{{status === '待取餐'}}">饮品已制作完成，请到店取餐</text>
+        <text class="status-desc" wx:elif="{{status === '已完成'}}">感谢您的光临，期待下次再来</text>
+        <text class="status-desc" wx:elif="{{status === '已取消'}}">{{order.cancelReason || '订单已取消'}}</text>
+      </view>
+    </view>
+
+    <!-- ==================== 取餐码区域 ==================== -->
+    <view class="pickup-code-section" wx:if="{{showPickupCode && order.pickupCode}}">
+      <view class="pickup-code-card">
+        <text class="pickup-code-label">取餐码</text>
+        <view class="pickup-code-main">
+          <text class="pickup-code-number">{{order.pickupCode}}</text>
+        </view>
+        <!-- 条形码样式 -->
+        <view class="barcode-area">
+          <view class="barcode">
+            <view class="barcode-line" wx:for="{{20}}" wx:key="index"
+              style="left: {{index * 5}}%; width: {{index % 3 === 0 ? '3%' : '1.5%'}}; height: 100%;">
+            </view>
+          </view>
+          <text class="barcode-text">{{order.orderNo}}</text>
+        </view>
+        <view class="pickup-code-actions">
+          <view class="code-action-btn" bindtap="onCopyPickupCode">
+            <text>复制取餐码</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 制作进度 ==================== -->
+    <view class="progress-section" wx:if="{{status !== '已取消'}}">
+      <view class="progress-steps">
+        <view
+          class="step-item {{step.completed ? 'step-completed' : ''}} {{step.active ? 'step-active' : ''}}"
+          wx:for="{{progressSteps}}"
+          wx:key="key"
+        >
+          <view class="step-dot-wrap">
+            <view class="step-dot"></view>
+            <view class="step-line" wx:if="{{index < progressSteps.length - 1}}"></view>
+          </view>
+          <text class="step-name">{{step.name}}</text>
+        </view>
+      </view>
+      <!-- 制作中：排队信息 -->
+      <view class="queue-info" wx:if="{{status === '制作中'}}">
+        <view class="queue-item">
+          <text class="queue-label">前方排队</text>
+          <text class="queue-value">{{queueCount}}杯</text>
+        </view>
+        <view class="queue-divider"></view>
+        <view class="queue-item">
+          <text class="queue-label">预计等待</text>
+          <text class="queue-value">{{estimatedWaitTime}}分钟</text>
+        </view>
+      </view>
+      <!-- 待取餐：倒计时 -->
+      <view class="countdown-info" wx:if="{{status === '待取餐' && countdownText}}">
+        <text class="countdown-label">取餐倒计时</text>
+        <text class="countdown-value">{{countdownText}}</text>
+      </view>
+    </view>
+
+    <!-- ==================== 门店信息 ==================== -->
+    <view class="store-section">
+      <view class="section-title-row">
+        <text class="section-title-text">门店信息</text>
+      </view>
+      <view class="store-detail-card">
+        <view class="store-detail-icon">&#x1F3EA;</view>
+        <view class="store-detail-info">
+          <text class="store-detail-name">{{order.storeInfo.name}}</text>
+          <text class="store-detail-address">{{order.storeInfo.address}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 商品详情列表 ==================== -->
+    <view class="items-section">
+      <view class="section-title-row">
+        <text class="section-title-text">商品详情</text>
+      </view>
+      <view class="detail-item-list">
+        <view class="detail-item" wx:for="{{order.items}}" wx:key="productId">
+          <view class="detail-item-image-wrap">
+            <image class="detail-item-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+          </view>
+          <view class="detail-item-info">
+            <text class="detail-item-name">{{item.name}}</text>
+            <view class="detail-item-specs">
+              <text class="detail-spec-tag" wx:if="{{item.specs['规格']}}">{{item.specs['规格']}}</text>
+              <text class="detail-spec-tag" wx:if="{{item.sweetness}}">{{item.sweetness}}</text>
+              <text class="detail-spec-tag" wx:if="{{item.temperature}}">{{item.temperature}}</text>
+              <text class="detail-spec-tag" wx:if="{{item.extras && item.extras.length > 0}}">
+                加料:{{item.extras.join('、')}}
+              </text>
+            </view>
+          </view>
+          <view class="detail-item-right">
+            <text class="detail-item-quantity">x{{item.quantity}}</text>
+            <text class="detail-item-price">¥{{item.totalPrice}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 价格明细 ==================== -->
+    <view class="price-detail-section">
+      <view class="section-title-row">
+        <text class="section-title-text">价格明细</text>
+      </view>
+      <view class="price-detail-list">
+        <view class="price-detail-row">
+          <text class="price-detail-label">商品小计</text>
+          <text class="price-detail-value">¥{{(order.totalPrice + order.couponDiscount).toFixed(2)}}</text>
+        </view>
+        <view class="price-detail-row" wx:if="{{order.couponDiscount > 0}}">
+          <text class="price-detail-label">优惠减免</text>
+          <text class="price-detail-value price-discount">-¥{{order.couponDiscount.toFixed(2)}}</text>
+        </view>
+        <view class="divider-full"></view>
+        <view class="price-detail-row price-detail-total">
+          <text class="price-detail-total-label">实付金额</text>
+          <view class="price-detail-total-wrap">
+            <text class="price-detail-total-symbol">¥</text>
+            <text class="price-detail-total-num">{{order.totalPrice.toFixed(2)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 订单信息 ==================== -->
+    <view class="order-info-section">
+      <view class="section-title-row">
+        <text class="section-title-text">订单信息</text>
+      </view>
+      <view class="info-list">
+        <view class="info-row">
+          <text class="info-label">订单编号</text>
+          <text class="info-value">{{order.orderNo}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">下单时间</text>
+          <text class="info-value">{{order.createdAt}}</text>
+        </view>
+        <view class="info-row" wx:if="{{order.estimatedTime && status !== '已取消'}}">
+          <text class="info-label">预计取餐</text>
+          <text class="info-value">{{order.estimatedTime}}</text>
+        </view>
+        <view class="info-row" wx:if="{{order.remark}}">
+          <text class="info-label">备注</text>
+          <text class="info-value">{{order.remark}}</text>
+        </view>
+        <view class="info-row" wx:if="{{order.cancelReason}}">
+          <text class="info-label">取消原因</text>
+          <text class="info-value">{{order.cancelReason}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-placeholder"></view>
+  </block>
+
+  <!-- ==================== 底部操作栏 ==================== -->
+  <view class="detail-bottom-bar safe-area-bottom" wx:if="{{order && !loading}}">
+    <!-- 待支付 -->
+    <block wx:if="{{status === '待支付'}}">
+      <view class="detail-action-btn btn-cancel-lg" bindtap="onCancelOrder">取消订单</view>
+      <view class="detail-action-btn btn-primary-lg" bindtap="onPayOrder">立即支付 ¥{{order.totalPrice}}</view>
+    </block>
+    <!-- 制作中 -->
+    <block wx:elif="{{status === '制作中'}}">
+      <view class="detail-action-btn btn-secondary-lg" bindtap="onContactStore">联系门店</view>
+    </block>
+    <!-- 待取餐 -->
+    <block wx:elif="{{status === '待取餐'}}">
+      <view class="detail-action-btn btn-primary-lg" bindtap="onConfirmPickup">确认取餐</view>
+    </block>
+    <!-- 已完成 -->
+    <block wx:elif="{{status === '已完成'}}">
+      <view class="detail-action-btn btn-secondary-lg" bindtap="onBackToOrders">返回订单</view>
+      <view class="detail-action-btn btn-primary-lg" bindtap="onReorder">再来一单</view>
+    </block>
+    <!-- 已取消 -->
+    <block wx:elif="{{status === '已取消'}}">
+      <view class="detail-action-btn btn-secondary-lg" bindtap="onBackToOrders">返回订单</view>
+      <view class="detail-action-btn btn-primary-lg" bindtap="onReorder">再来一单</view>
+    </block>
+  </view>
+</view>

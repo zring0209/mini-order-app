@@ -1,0 +1,56 @@
+<!--
+  加载组件
+  使用方式：
+  <loading visible="{{true}}" type="spinner" text="加载中..." />
+  <loading visible="{{true}}" type="skeleton" />
+  <loading visible="{{true}}" type="dots" text="正在加载" />
+-->
+<view
+  class="loading loading--{{type}}"
+  wx:if="{{visible}}"
+  catchtouchmove="noop"
+>
+
+  <!-- 旋转加载（spinner） -->
+  <block wx:if="{{type === 'spinner'}}">
+    <view class="loading__content">
+      <view class="loading-spinner">
+        <view class="loading-spinner__circle"></view>
+      </view>
+      <text class="loading__text" wx:if="{{text}}">{{text}}</text>
+    </view>
+  </block>
+
+  <!-- 骨架屏加载（skeleton） -->
+  <block wx:elif="{{type === 'skeleton'}}">
+    <view class="loading-skeleton">
+      <!-- 标题骨架 -->
+      <view class="loading-skeleton__title skeleton"></view>
+      <!-- 内容骨架行 -->
+      <view
+        class="loading-skeleton__line skeleton"
+        wx:for="{{skeletonLines}}"
+        wx:key="index"
+        style="width: {{index % 2 === 0 ? '100%' : '75%'}}"
+      ></view>
+      <!-- 图片骨架 -->
+      <view class="loading-skeleton__image skeleton"></view>
+      <!-- 底部骨架行 -->
+      <view class="loading-skeleton__line skeleton" style="width: 60%"></view>
+      <view class="loading-skeleton__line skeleton" style="width: 85%"></view>
+    </view>
+  </block>
+
+  <!-- 跳动圆点加载（dots） -->
+  <block wx:else>
+    <view class="loading__content">
+      <view class="loading-dots">
+        <view class="loading-dots__item loading-dots__item--1"></view>
+        <view class="loading-dots__item loading-dots__item--2"></view>
+        <view class="loading-dots__item loading-dots__item--3"></view>
+      </view>
+      <text class="loading__text" wx:if="{{text}}">{{text}}</text>
+    </view>
+  </block>
+
+</view>

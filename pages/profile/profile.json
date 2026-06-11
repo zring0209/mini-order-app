@@ -1,0 +1,8 @@
+/**
+ * 个人中心页 - 页面配置
+ * 自定义导航栏，标题"我的"
+ */
+{
+  "usingComponents": {},
+  "navigationStyle": "custom"
+}

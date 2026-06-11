@@ -1,0 +1,40 @@
+<!--
+  订单状态标签组件
+  使用方式：
+  <order-status status="pending_payment" />
+  <order-status status="making" />
+  <order-status status="ready" />
+  <order-status status="completed" />
+  <order-status status="cancelled" />
+-->
+<view class="order-status {{statusClass}}">
+  <!-- 待支付状态 - 显示时钟图标 -->
+  <block wx:if="{{status === 'pending_payment'}}">
+    <view class="order-status__dot order-status__dot--pending"></view>
+  </block>
+
+  <!-- 制作中状态 - 显示动画圆点 -->
+  <block wx:elif="{{status === 'making'}}">
+    <view class="order-status__dot order-status__dot--making">
+      <view class="order-status__pulse"></view>
+    </view>
+  </block>
+
+  <!-- 待取餐状态 - 显示对勾 -->
+  <block wx:elif="{{status === 'ready'}}">
+    <view class="order-status__dot order-status__dot--ready"></view>
+  </block>
+
+  <!-- 已完成状态 -->
+  <block wx:elif="{{status === 'completed'}}">
+    <view class="order-status__dot order-status__dot--completed"></view>
+  </block>
+
+  <!-- 已取消状态 - 显示叉号 -->
+  <block wx:elif="{{status === 'cancelled'}}">
+    <view class="order-status__dot order-status__dot--cancelled"></view>
+  </block>
+
+  <!-- 状态文字 -->
+  <text class="order-status__text">{{displayText}}</text>
+</view>

@@ -1,0 +1,120 @@
+/**
+ * 订单状态标签样式
+ * 胶囊标签设计，不同状态对应不同颜色
+ */
+
+/* 状态标签容器 */
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: var(--radius-full);
+  gap: 8rpx;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+/* ---- 状态圆点 ---- */
+.order-status__dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---- 待支付 - 橙色 ---- */
+.order-status--pending {
+  background-color: rgba(255, 107, 53, 0.1);
+  color: var(--color-primary);
+}
+
+.order-status__dot--pending {
+  background-color: var(--color-primary);
+}
+
+/* ---- 制作中 - 蓝色 ---- */
+.order-status--making {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.order-status__dot--making {
+  background-color: var(--color-info);
+  position: relative;
+}
+
+/* 制作中脉冲动画 */
+.order-status__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: var(--color-info);
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---- 待取餐 - 绿色 ---- */
+.order-status--ready {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.order-status__dot--ready {
+  background-color: var(--color-success);
+}
+
+/* ---- 已完成 - 灰色 ---- */
+.order-status--completed {
+  background-color: rgba(153, 153, 153, 0.1);
+  color: var(--color-text-tertiary);
+}
+
+.order-status__dot--completed {
+  background-color: var(--color-text-tertiary);
+}
+
+/* ---- 已取消 - 红色 ---- */
+.order-status--cancelled {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.order-status__dot--cancelled {
+  background-color: var(--color-error);
+}
+
+/* ---- 默认/未知状态 ---- */
+.order-status--default {
+  background-color: var(--color-bg-disabled);
+  color: var(--color-text-tertiary);
+}
+
+.order-status--default .order-status__dot {
+  background-color: var(--color-text-tertiary);
+}
+
+/* ---- 状态文字 ---- */
+.order-status__text {
+  line-height: 1;
+  white-space: nowrap;
+}

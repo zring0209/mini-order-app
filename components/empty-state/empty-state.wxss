@@ -1,0 +1,301 @@
+/**
+ * 空状态样式
+ * 居中布局，纯 CSS 图标，灰色调
+ */
+
+/* 容器 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 60rpx 80rpx;
+  min-height: 400rpx;
+}
+
+/* ---- 图标区域 ---- */
+.empty-state__icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* ---- 通用图标基础 ---- */
+.empty-icon {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---- 购物车图标 ---- */
+.empty-icon--cart {
+  width: 120rpx;
+  height: 100rpx;
+}
+
+.empty-icon__cart-body {
+  width: 100rpx;
+  height: 70rpx;
+  border: 6rpx solid var(--color-text-placeholder);
+  border-top: none;
+  border-radius: 0 0 16rpx 16rpx;
+  position: relative;
+}
+
+.empty-icon__cart-body::before {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  left: -16rpx;
+  width: 30rpx;
+  height: 6rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx 0 0 3rpx;
+}
+
+.empty-icon__cart-body::after {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  right: -16rpx;
+  width: 30rpx;
+  height: 6rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 0 3rpx 3rpx 0;
+}
+
+.empty-icon__cart-wheel {
+  position: absolute;
+  bottom: -16rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border: 4rpx solid var(--color-text-placeholder);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.empty-icon__cart-wheel--left {
+  left: 16rpx;
+}
+
+.empty-icon__cart-wheel--right {
+  right: 16rpx;
+}
+
+/* ---- 订单图标（文件列表） ---- */
+.empty-icon--order {
+  width: 100rpx;
+  height: 120rpx;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty-icon__order-line {
+  width: 100rpx;
+  height: 8rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 4rpx;
+}
+
+.empty-icon__order-line--short {
+  width: 60rpx;
+}
+
+/* ---- 优惠券图标 ---- */
+.empty-icon--coupon {
+  width: 140rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 4rpx solid var(--color-text-placeholder);
+  display: flex;
+}
+
+.empty-icon__coupon-left {
+  width: 50rpx;
+  height: 100%;
+  border-right: 4rpx dashed var(--color-text-placeholder);
+  position: relative;
+}
+
+.empty-icon__coupon-left::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16rpx;
+  height: 16rpx;
+  border: 4rpx solid var(--color-text-placeholder);
+  border-radius: 50%;
+  background-color: var(--color-bg-page);
+}
+
+.empty-icon__coupon-right {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 12rpx;
+  gap: 8rpx;
+}
+
+.empty-icon__coupon-right::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 6rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx;
+}
+
+.empty-icon__coupon-right::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 6rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx;
+}
+
+.empty-icon__coupon-circle {
+  display: none;
+}
+
+/* ---- 网络异常图标 ---- */
+.empty-icon--network {
+  width: 120rpx;
+  height: 120rpx;
+  position: relative;
+}
+
+.empty-icon__network-signal {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid var(--color-text-placeholder);
+  border-radius: 50%;
+  position: relative;
+}
+
+.empty-icon__network-signal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24rpx;
+  height: 24rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 50%;
+}
+
+.empty-icon__network-signal::after {
+  content: '';
+  position: absolute;
+  top: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx;
+}
+
+.empty-icon__network-line {
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6rpx;
+  height: 16rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx;
+}
+
+.empty-icon__network-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: var(--color-error);
+  border-radius: 4rpx;
+}
+
+.empty-icon__network-cross--h {
+  width: 100rpx;
+  height: 6rpx;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.empty-icon__network-cross--v {
+  width: 100rpx;
+  height: 6rpx;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---- 搜索图标 ---- */
+.empty-icon--search {
+  width: 100rpx;
+  height: 100rpx;
+}
+
+.empty-icon__search-circle {
+  width: 70rpx;
+  height: 70rpx;
+  border: 6rpx solid var(--color-text-placeholder);
+  border-radius: 50%;
+}
+
+.empty-icon__search-handle {
+  position: absolute;
+  bottom: 10rpx;
+  right: 10rpx;
+  width: 6rpx;
+  height: 30rpx;
+  background-color: var(--color-text-placeholder);
+  border-radius: 3rpx;
+  transform: rotate(-45deg);
+}
+
+/* ---- 文案 ---- */
+.empty-state__text {
+  font-size: var(--font-size-md);
+  color: var(--color-text-tertiary);
+  text-align: center;
+  line-height: var(--line-height-normal);
+  margin-bottom: 32rpx;
+}
+
+/* ---- 操作按钮 ---- */
+.empty-state__btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 48rpx;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  box-shadow: 0 6rpx 20rpx rgba(255, 107, 53, 0.25);
+  transition: all 0.2s ease;
+}
+
+.empty-state__btn::after {
+  border: none;
+}
+
+.empty-state__btn--active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.empty-state__btn-text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-inverse);
+  line-height: 1;
+}

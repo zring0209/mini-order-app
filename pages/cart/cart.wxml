@@ -1,0 +1,184 @@
+<!--
+  购物车页 - 页面结构
+
+  布局层次：
+  1. 顶部标题栏（标题 + 清空按钮）
+  2. 购物车商品列表（支持滑动删除）
+  3. 优惠券区域
+  4. 价格汇总区
+  5. 底部占位
+  6. 底部结算栏（固定底部）
+  7. 空状态（购物车为空时显示）
+-->
+
+<view class="page-cart">
+
+  <!-- ==================== 空状态 ==================== -->
+  <view class="cart-empty" wx:if="{{isEmpty}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-cart-icon">🛒</text>
+    </view>
+    <text class="empty-title">购物车空空如也</text>
+    <text class="empty-desc">快去挑选心仪的奶茶吧</text>
+    <view class="empty-btn" bindtap="onGoMenu">
+      <text class="empty-btn-text">去逛逛</text>
+    </view>
+  </view>
+
+  <!-- ==================== 有商品时的内容 ==================== -->
+  <block wx:else>
+
+    <!-- ==================== 顶部标题栏 ==================== -->
+    <view class="cart-header">
+      <text class="cart-header-title">购物车（{{cartItems.length}}件商品）</text>
+      <view class="cart-clear-btn" bindtap="onClearCart">
+        <text class="cart-clear-icon">🗑️</text>
+        <text class="cart-clear-text">清空</text>
+      </view>
+    </view>
+
+    <!-- ==================== 购物车商品列表 ==================== -->
+    <scroll-view class="cart-list" scroll-y="{{true}}">
+      <block wx:for="{{cartItems}}" wx:key="cartItemId">
+        <view
+          class="cart-item {{removingItemId === item.cartItemId ? 'removing' : ''}} {{swipedItemId === item.cartItemId ? 'swiped' : ''}}"
+          data-id="{{item.cartItemId}}"
+          data-product-id="{{item.productId}}"
+        >
+          <!-- 商品内容区（可点击跳转详情） -->
+          <view
+            class="cart-item-content"
+            bindtap="onItemTap"
+            data-product-id="{{item.productId}}"
+            catchtouchstart="onTouchStart"
+            catchtouchmove="onTouchMove"
+            catchtouchend="onTouchEnd"
+          >
+            <!-- 商品图片 -->
+            <view class="cart-item-image-wrap">
+              <image
+                class="cart-item-image"
+                src="{{item.image}}"
+                mode="aspectFill"
+                lazy-load="{{true}}"
+              />
+            </view>
+            <!-- 商品信息 -->
+            <view class="cart-item-info">
+              <!-- 名称 -->
+              <text class="cart-item-name ellipsis">{{item.name}}</text>
+              <!-- 规格描述 -->
+              <text class="cart-item-spec">{{item.specDesc}}</text>
+              <!-- 加料描述 -->
+              <text class="cart-item-extra" wx:if="{{item.extraDesc}}">{{item.extraDesc}}</text>
+              <!-- 底部：价格 + 数量选择器 -->
+              <view class="cart-item-bottom">
+                <view class="cart-item-price">
+                  <text class="item-price-symbol">¥</text>
+                  <text class="item-price-value">{{item.unitPrice}}</text>
+                </view>
+                <!-- 数量选择器 -->
+                <view class="cart-quantity-selector">
+                  <view
+                    class="cart-qty-btn minus-btn"
+                    data-id="{{item.cartItemId}}"
+                    catchtap="onQuantityMinus"
+                  >
+                    <text class="qty-btn-text">-</text>
+                  </view>
+                  <text class="cart-qty-value">{{item.quantity}}</text>
+                  <view
+                    class="cart-qty-btn plus-btn"
+                    data-id="{{item.cartItemId}}"
+                    catchtap="onQuantityPlus"
+                  >
+                    <text class="qty-btn-text">+</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <!-- 滑动删除按钮 -->
+          <view class="cart-item-delete" catchtap="onSwipeDelete" data-id="{{item.cartItemId}}">
+            <text class="delete-text">删除</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- ==================== 优惠券区域 ==================== -->
+      <view class="coupon-section">
+        <view class="coupon-row" bindtap="onSelectCoupon">
+          <view class="coupon-left">
+            <text class="coupon-icon">🎫</text>
+            <text class="coupon-label">优惠券</text>
+          </view>
+          <view class="coupon-right">
+            <text class="coupon-value" wx:if="{{selectedCoupon}}">
+              -¥{{selectedCoupon.discount}}
+            </text>
+            <text class="coupon-value placeholder" wx:else>
+              {{discountAmount > 0 ? '-¥' + discountAmount : '暂无可用'}}
+            </text>
+            <text class="coupon-arrow">></text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ==================== 价格汇总区 ==================== -->
+      <view class="price-summary">
+        <view class="summary-row">
+          <text class="summary-label">商品小计</text>
+          <text class="summary-value">¥{{subtotalPrice}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">包装费</text>
+          <text class="summary-value">¥{{packingFee}}</text>
+        </view>
+        <view class="summary-row" wx:if="{{discountAmount > 0}}">
+          <text class="summary-label discount-label">优惠</text>
+          <text class="summary-value discount-value">-¥{{discountAmount}}</text>
+        </view>
+        <view class="summary-divider"></view>
+        <view class="summary-row total-row">
+          <text class="summary-total-label">合计</text>
+          <view class="summary-total-price">
+            <text class="total-symbol">¥</text>
+            <text class="total-value">{{totalPrice}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 列表底部占位 -->
+      <view class="cart-list-bottom"></view>
+    </scroll-view>
+
+    <!-- ==================== 底部结算栏 ==================== -->
+    <view class="cart-bottom-bar safe-area-bottom">
+      <view class="cart-bottom-inner">
+        <!-- 全选（预留） -->
+        <view class="select-all-wrap">
+          <view class="select-all-check checked">
+            <text class="check-icon">✓</text>
+          </view>
+          <text class="select-all-text">全选</text>
+        </view>
+        <!-- 合计金额 -->
+        <view class="bottom-total">
+          <text class="bottom-total-label">合计：</text>
+          <view class="bottom-total-price">
+            <text class="bottom-total-symbol">¥</text>
+            <text class="bottom-total-value">{{totalPrice}}</text>
+          </view>
+        </view>
+        <!-- 去结算按钮 -->
+        <view
+          class="checkout-btn {{isCheckingOut ? 'disabled' : ''}}"
+          bindtap="onGoCheckout"
+        >
+          <text class="checkout-btn-text">去结算({{cartItems.length}})</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+</view>

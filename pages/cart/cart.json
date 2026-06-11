@@ -1,0 +1,8 @@
+/**
+ * 购物车页 - 页面配置
+ * 导航栏标题
+ */
+{
+  "navigationBarTitleText": "购物车",
+  "usingComponents": {}
+}

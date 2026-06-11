@@ -1,0 +1,251 @@
+<!--
+  商品详情页 - 页面结构
+
+  布局层次：
+  1. 顶部商品大图轮播（swiper）
+  2. 商品基本信息区（名称、描述、标签、销量、价格）
+  3. 规格选择区（动态渲染，胶囊按钮）
+  4. 加料选择区（多选标签，最多3个）
+  5. 甜度选择区（单选标签组）
+  6. 温度选择区（单选标签组）
+  7. 底部占位（避免被固定底栏遮挡）
+  8. 底部操作栏（固定底部：收藏 + 购物车 + 加购/购买）
+-->
+
+<view class="page-product-detail">
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="detail-loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+
+    <!-- ==================== 顶部商品大图轮播 ==================== -->
+    <view class="image-swiper-wrap">
+      <swiper
+        class="image-swiper"
+        indicator-dots="{{true}}"
+        indicator-color="rgba(255,255,255,0.4)"
+        indicator-active-color="#ffffff"
+        autoplay="{{true}}"
+        interval="4000"
+        circular="{{true}}"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item
+          wx:for="{{imageList}}"
+          wx:key="*this"
+        >
+          <image
+            class="swiper-image"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="onPreviewImage"
+            data-url="{{item}}"
+          />
+        </swiper-item>
+      </swiper>
+      <!-- 图片指示器（自定义样式） -->
+      <view class="image-indicator">
+        <text class="image-indicator-text">{{currentImageIndex + 1}}/{{imageList.length}}</text>
+      </view>
+    </view>
+
+    <!-- ==================== 商品基本信息区 ==================== -->
+    <view class="product-info-section">
+      <!-- 价格 -->
+      <view class="product-price-row">
+        <view class="product-price-main">
+          <text class="price-symbol">¥</text>
+          <text class="price-integer">{{currentUnitPrice}}</text>
+        </view>
+        <view class="product-sales-info">
+          <text class="sales-text">月售 {{product.salesCount > 9999 ? (product.salesCount / 10000).toFixed(1) + 'w' : product.salesCount}}</text>
+        </view>
+      </view>
+
+      <!-- 商品名称 -->
+      <view class="product-name-row">
+        <text class="product-name">{{product.name}}</text>
+        <!-- 售罄标记 -->
+        <view class="sold-out-tag" wx:if="{{!product.isAvailable}}">暂不可售</view>
+      </view>
+
+      <!-- 商品描述 -->
+      <text class="product-description">{{product.description}}</text>
+
+      <!-- 标签 -->
+      <view class="product-tags-row" wx:if="{{product.tags && product.tags.length > 0}}">
+        <view
+          class="product-tag-item"
+          wx:for="{{product.tags}}"
+          wx:key="*this"
+        >
+          <text class="product-tag-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 规格选择区 ==================== -->
+    <view
+      class="spec-section"
+      wx:if="{{product.specs && product.specs.length > 0}}"
+    >
+      <block wx:for="{{product.specs}}" wx:key="name" wx:for-item="specGroup">
+        <!-- 规格组标题 -->
+        <view class="spec-group">
+          <view class="spec-group-header">
+            <text class="spec-group-title">{{specGroup.name}}</text>
+            <text class="spec-group-selected">已选：{{selectedSpecs[specGroup.name] || '请选择'}}</text>
+          </view>
+          <!-- 规格选项按钮组 -->
+          <view class="spec-options">
+            <view
+              class="spec-option {{selectedSpecs[specGroup.name] === specGroup.options[optionIdx] ? 'active' : ''}}"
+              wx:for="{{specGroup.options}}"
+              wx:key="*this"
+              wx:for-item="option"
+              wx:for-index="optionIdx"
+              data-spec-name="{{specGroup.name}}"
+              data-option-index="{{optionIdx}}"
+              bindtap="onSpecOptionTap"
+            >
+              <text class="spec-option-text">{{option}}</text>
+              <!-- 价格差标注 -->
+              <text class="spec-option-price" wx:if="{{specGroup.prices[optionIdx] > 0}}">
+                +¥{{specGroup.prices[optionIdx]}}
+              </text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- ==================== 加料选择区 ==================== -->
+    <view
+      class="spec-section"
+      wx:if="{{flattenedExtras.length > 0}}"
+    >
+      <view class="spec-group">
+        <view class="spec-group-header">
+          <text class="spec-group-title">加料</text>
+          <text class="spec-group-hint">最多选3个（已选{{selectedExtras.length}}个）</text>
+        </view>
+        <!-- 加料选项标签（扁平化渲染） -->
+        <view class="extra-options">
+          <view
+            class="extra-option {{selectedExtras.indexOf(item.globalIndex) >= 0 ? 'active' : ''}}"
+            wx:for="{{flattenedExtras}}"
+            wx:key="globalIndex"
+            data-extra-index="{{item.globalIndex}}"
+            bindtap="onExtraOptionTap"
+          >
+            <text class="extra-option-text">{{item.name}}</text>
+            <text class="extra-option-price" wx:if="{{item.price > 0}}">
+              +¥{{item.price}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 甜度选择区 ==================== -->
+    <view
+      class="spec-section"
+      wx:if="{{product.sweetness && product.sweetness.length > 0}}"
+    >
+      <view class="spec-group">
+        <view class="spec-group-header">
+          <text class="spec-group-title">甜度</text>
+          <text class="spec-group-selected">已选：{{selectedSweetness}}</text>
+        </view>
+        <view class="single-select-options">
+          <view
+            class="single-option {{selectedSweetness === item ? 'active' : ''}}"
+            wx:for="{{product.sweetness}}"
+            wx:key="*this"
+            data-value="{{item}}"
+            bindtap="onSweetnessTap"
+          >
+            <text class="single-option-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 温度选择区 ==================== -->
+    <view
+      class="spec-section"
+      wx:if="{{product.temperature && product.temperature.length > 0}}"
+    >
+      <view class="spec-group">
+        <view class="spec-group-header">
+          <text class="spec-group-title">温度</text>
+          <text class="spec-group-selected">已选：{{selectedTemperature}}</text>
+        </view>
+        <view class="single-select-options">
+          <view
+            class="single-option {{selectedTemperature === item ? 'active' : ''}}"
+            wx:for="{{product.temperature}}"
+            wx:key="*this"
+            data-value="{{item}}"
+            bindtap="onTemperatureTap"
+          >
+            <text class="single-option-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 底部占位 ==================== -->
+    <view class="bottom-placeholder-detail"></view>
+
+    <!-- ==================== 底部操作栏 ==================== -->
+    <view class="detail-bottom-bar safe-area-bottom" wx:if="{{product.isAvailable}}">
+      <view class="detail-bottom-inner">
+        <!-- 收藏按钮 -->
+        <view class="bottom-action-item" bindtap="onToggleFavorite">
+          <text class="bottom-action-icon {{isFavorited ? 'favorited' : ''}}">{{isFavorited ? '❤️' : '🤍'}}</text>
+          <text class="bottom-action-text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+        </view>
+        <!-- 购物车图标 -->
+        <view class="bottom-action-item" bindtap="onGoToCart">
+          <view class="cart-icon-wrap">
+            <text class="bottom-action-icon">🛒</text>
+            <!-- 购物车数量角标 -->
+            <view class="cart-badge" wx:if="{{cartCount > 0}}">
+              <text class="cart-badge-text">{{cartCount > 99 ? '99+' : cartCount}}</text>
+            </view>
+          </view>
+          <text class="bottom-action-text">购物车</text>
+        </view>
+        <!-- 加入购物车按钮 -->
+        <view
+          class="bottom-btn add-cart-btn {{addingAnimation ? 'pulse-anim' : ''}}"
+          bindtap="onAddToCart"
+        >
+          <text class="bottom-btn-text">加入购物车</text>
+        </view>
+        <!-- 立即购买按钮 -->
+        <view
+          class="bottom-btn buy-now-btn"
+          bindtap="onBuyNow"
+        >
+          <text class="bottom-btn-text">立即购买</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 售罄状态底部栏 -->
+    <view class="detail-bottom-bar safe-area-bottom" wx:else>
+      <view class="detail-bottom-inner">
+        <view class="bottom-btn disabled-btn">
+          <text class="bottom-btn-text">暂不可售</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+</view>

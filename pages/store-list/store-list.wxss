@@ -1,0 +1,392 @@
+/**
+ * 门店列表页 - 样式表
+ *
+ * 设计要点：
+ * 1. 搜索栏固定在顶部，圆角输入框
+ * 2. 门店卡片使用白色背景 + 圆角 + 阴影
+ * 3. 营业状态标签颜色区分（绿色/灰色）
+ * 4. 距离信息醒目展示
+ * 5. 操作按钮组（电话/导航/选择）排列整齐
+ * 6. 当前选中门店高亮显示
+ */
+
+/* ==================== 页面容器 ==================== */
+.store-list-page {
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ==================== 自定义导航栏 ==================== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background-color: var(--color-bg-card);
+}
+
+.nav-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+
+.nav-bar-title {
+  font-size: 34rpx;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.nav-bar-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 44rpx;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.nav-bar-placeholder {
+  width: 64rpx;
+}
+
+/* ==================== 搜索栏 ==================== */
+.search-bar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12rpx 24rpx 20rpx;
+  background-color: var(--color-bg-card);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background-color: var(--color-bg-page);
+  border-radius: var(--radius-full);
+  padding: 0 24rpx;
+  border: 2rpx solid var(--color-border);
+  transition: border-color 0.2s ease;
+}
+
+.search-bar-focus {
+  border-color: var(--color-primary);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text-primary);
+  height: 72rpx;
+}
+
+.search-placeholder {
+  color: var(--color-text-placeholder);
+  font-size: 26rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+}
+
+.search-clear-icon {
+  font-size: 24rpx;
+  color: var(--color-text-placeholder);
+}
+
+/* ==================== 门店列表 ==================== */
+.store-list {
+  padding: 0 24rpx 24rpx;
+}
+
+/* 门店卡片 */
+.store-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-sm);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+/* 当前选中门店高亮 */
+.store-card-selected {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.03), rgba(255, 159, 28, 0.03));
+}
+
+/* ---- 门店头部 ---- */
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.store-name-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+
+.store-name {
+  font-size: 30rpx;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 当前门店标签 */
+.store-current-tag {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 8rpx;
+}
+
+.store-current-tag-text {
+  font-size: 20rpx;
+  color: #ffffff;
+  font-weight: var(--font-weight-medium);
+}
+
+/* 营业状态标签 */
+.store-status-tag {
+  flex-shrink: 0;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-sm);
+  margin-left: 16rpx;
+}
+
+.status-open {
+  background-color: var(--color-success-bg);
+}
+
+.status-closed {
+  background-color: var(--color-bg-disabled);
+}
+
+.store-status-text {
+  font-size: 22rpx;
+  font-weight: var(--font-weight-medium);
+}
+
+.status-open .store-status-text {
+  color: var(--color-success);
+}
+
+.status-closed .store-status-text {
+  color: var(--color-text-tertiary);
+}
+
+/* ---- 门店地址 ---- */
+.store-address-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.store-address-icon {
+  font-size: 24rpx;
+  flex-shrink: 0;
+  margin-right: 8rpx;
+  margin-top: 2rpx;
+}
+
+.store-address {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---- 门店信息行 ---- */
+.store-info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.store-info-item {
+  display: flex;
+  align-items: center;
+  margin-right: 32rpx;
+}
+
+.store-info-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.store-info-text {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* ---- 门店底部 ---- */
+.store-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--color-divider);
+}
+
+/* 门店元信息 */
+.store-meta {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.store-meta-item {
+  display: flex;
+  align-items: center;
+  margin-right: 28rpx;
+}
+
+.store-meta-label {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+  margin-right: 8rpx;
+}
+
+.store-meta-value {
+  font-size: 24rpx;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+/* 等待时间颜色 */
+.wait-fast {
+  color: var(--color-success);
+}
+
+.wait-normal {
+  color: var(--color-warning);
+}
+
+.wait-slow {
+  color: var(--color-error);
+}
+
+/* ---- 操作按钮组 ---- */
+.store-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.store-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: opacity 0.15s ease;
+}
+
+.store-action-hover {
+  opacity: 0.7;
+}
+
+/* 电话按钮 */
+.store-action-call {
+  width: 64rpx;
+  height: 64rpx;
+  background-color: var(--color-success-bg);
+  margin-right: 12rpx;
+}
+
+.store-action-icon {
+  font-size: 28rpx;
+}
+
+/* 导航按钮 */
+.store-action-nav {
+  width: 64rpx;
+  height: 64rpx;
+  background-color: var(--color-info-bg);
+  margin-right: 12rpx;
+}
+
+/* 选择按钮 */
+.store-action-select {
+  padding: 0 32rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  box-shadow: var(--shadow-primary);
+}
+
+.store-action-select-text {
+  font-size: 24rpx;
+  font-weight: var(--font-weight-medium);
+  color: #ffffff;
+}
+
+.store-action-disabled {
+  background: var(--color-bg-disabled);
+  box-shadow: none;
+}
+
+.store-action-disabled .store-action-select-text {
+  color: var(--color-text-placeholder);
+}
+
+/* ==================== 空状态 ==================== */
+.empty-icon-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: var(--color-primary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+}
+
+/* ==================== 加载骨架屏 ==================== */
+.loading-container {
+  padding: 24rpx;
+}
+
+.store-skeleton {
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-card);
+}

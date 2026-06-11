@@ -1,0 +1,155 @@
+/**
+ * 数量选择器样式
+ * 圆形按钮设计，加号品牌色，减号灰色，数字居中
+ */
+
+/* 选择器容器 */
+.qty-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ---- 尺寸变体 ---- */
+
+/* 小尺寸 - 用于列表项 */
+.qty-selector--sm {
+  height: 44rpx;
+}
+
+.qty-selector--sm .qty-btn {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.qty-selector--sm .qty-btn__icon {
+  font-size: 28rpx;
+}
+
+.qty-selector--sm .qty-value {
+  min-width: 48rpx;
+  height: 44rpx;
+}
+
+.qty-selector--sm .qty-value__text {
+  font-size: 24rpx;
+}
+
+/* 中等尺寸 - 默认，用于商品详情 */
+.qty-selector--md {
+  height: 56rpx;
+}
+
+.qty-selector--md .qty-btn {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.qty-selector--md .qty-btn__icon {
+  font-size: 36rpx;
+}
+
+.qty-selector--md .qty-value {
+  min-width: 64rpx;
+  height: 56rpx;
+}
+
+.qty-selector--md .qty-value__text {
+  font-size: 28rpx;
+}
+
+/* 大尺寸 - 用于底部操作栏 */
+.qty-selector--lg {
+  height: 72rpx;
+}
+
+.qty-selector--lg .qty-btn {
+  width: 72rpx;
+  height: 72rpx;
+}
+
+.qty-selector--lg .qty-btn__icon {
+  font-size: 44rpx;
+}
+
+.qty-selector--lg .qty-value {
+  min-width: 80rpx;
+  height: 72rpx;
+}
+
+.qty-selector--lg .qty-value__text {
+  font-size: 32rpx;
+}
+
+/* ---- 按钮通用样式 ---- */
+
+.qty-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.qty-btn::after {
+  border: none;
+}
+
+.qty-btn__icon {
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* ---- 减号按钮 ---- */
+
+.qty-btn--minus {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-secondary);
+  border: 2rpx solid var(--color-border);
+}
+
+.qty-btn--minus-active {
+  background-color: var(--color-bg-disabled) !important;
+  transform: scale(0.92);
+}
+
+/* ---- 加号按钮 ---- */
+
+.qty-btn--plus {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-text-inverse);
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 53, 0.25);
+}
+
+.qty-btn--plus-active {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)) !important;
+  transform: scale(0.92);
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 53, 0.3);
+}
+
+/* ---- 禁用状态 ---- */
+
+.qty-btn--disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.qty-btn--disabled.qty-btn--plus {
+  box-shadow: none;
+}
+
+/* ---- 数量显示 ---- */
+
+.qty-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qty-value__text {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: 1;
+}

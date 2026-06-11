@@ -1,0 +1,14 @@
+<!--
+  价格展示组件
+  使用方式：
+  <price-display price="{{16.5}}" size="lg" />
+  <price-display price="{{20}}" size="sm" strike="{{true}}" />
+-->
+<view class="price-wrap price-wrap--{{size}} {{strike ? 'price-wrap--strike' : ''}}" style="{{color ? 'color:' + color : ''}}">
+  <!-- 人民币符号 -->
+  <text class="price-symbol">{{symbol}}</text>
+  <!-- 整数部分 -->
+  <text class="price-integer">{{integerPart}}</text>
+  <!-- 小数点 + 小数部分 -->
+  <text class="price-decimal">.{{decimalPart}}</text>
+</view>

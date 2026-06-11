@@ -1,0 +1,130 @@
+<!--
+  优惠券页 - 模板
+
+  结构：
+  1. 自定义导航栏
+  2. Tab 导航（可使用 / 已使用 / 已过期）
+  3. 优惠券列表（金额/折扣 + 条件 + 有效期 + 使用按钮）
+  4. 空状态
+-->
+
+<view class="coupon-page">
+
+  <!-- ==================== 自定义导航栏 ==================== -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar-inner" style="height: {{navBarHeight}}px;">
+      <view class="nav-bar-back" bindtap="navigateBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <text class="nav-bar-title">优惠券</text>
+      <view class="nav-bar-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- ==================== Tab 导航 ==================== -->
+  <view class="tab-bar" style="margin-top: {{statusBarHeight + navBarHeight}}px;">
+    <view
+      class="tab-item {{currentTab === item.key ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      bindtap="handleTabChange"
+      data-key="{{item.key}}"
+    >
+      <text class="tab-text">{{item.name}}</text>
+      <view class="tab-badge" wx:if="{{item.count > 0}}">
+        <text class="tab-badge-text">{{item.count}}</text>
+      </view>
+      <view class="tab-indicator" wx:if="{{currentTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- ==================== 优惠券列表 ==================== -->
+  <view class="coupon-list" wx:if="{{couponList.length > 0}}">
+    <view
+      class="coupon-card {{currentTab === 'used' ? 'coupon-used' : ''}} {{currentTab === 'expired' ? 'coupon-expired' : ''}}"
+      wx:for="{{couponList}}"
+      wx:key="id"
+    >
+      <!-- 左侧：金额/折扣区域 -->
+      <view class="coupon-left">
+        <!-- 锯齿装饰 -->
+        <view class="coupon-left-notch coupon-notch-top"></view>
+        <view class="coupon-left-notch coupon-notch-bottom"></view>
+
+        <view class="coupon-amount-wrapper">
+          <!-- 满减券：显示金额 -->
+          <block wx:if="{{item.discountType === '满减'}}">
+            <text class="coupon-currency">¥</text>
+            <text class="coupon-amount">{{item.discount}}</text>
+          </block>
+          <!-- 折扣券：显示折扣 -->
+          <block wx:elif="{{item.discountType === '折扣'}}">
+            <text class="coupon-discount-value">{{item.discount * 10}}折</text>
+          </block>
+          <!-- 免费加料券 -->
+          <block wx:elif="{{item.discountType === '免费加料'}}">
+            <text class="coupon-free-text">免费</text>
+          </block>
+        </view>
+        <text class="coupon-condition">{{item.condition}}</text>
+      </view>
+
+      <!-- 中间：虚线分割 -->
+      <view class="coupon-divider">
+        <view class="coupon-divider-circle coupon-divider-top"></view>
+        <view class="coupon-divider-circle coupon-divider-bottom"></view>
+      </view>
+
+      <!-- 右侧：信息 + 按钮 -->
+      <view class="coupon-right">
+        <view class="coupon-info">
+          <text class="coupon-name">{{item.name}}</text>
+          <text class="coupon-scope">{{item.scope}}</text>
+          <text class="coupon-validity">{{item.validPeriod.start}} ~ {{item.validPeriod.end}}</text>
+        </view>
+
+        <!-- 可使用状态：显示使用按钮 -->
+        <view
+          class="coupon-use-btn"
+          wx:if="{{currentTab === 'available'}}"
+          bindtap="handleUseCoupon"
+          data-id="{{item.id}}"
+        >
+          <text class="coupon-use-btn-text">立即使用</text>
+        </view>
+
+        <!-- 已使用状态 -->
+        <view class="coupon-status-tag coupon-status-used" wx:elif="{{currentTab === 'used'}}">
+          <text class="coupon-status-text">已使用</text>
+        </view>
+
+        <!-- 已过期状态 -->
+        <view class="coupon-status-tag coupon-status-expired" wx:elif="{{currentTab === 'expired'}}">
+          <text class="coupon-status-text">已过期</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 空状态 ==================== -->
+  <view class="empty-state" wx:if="{{!loading && couponList.length === 0}}">
+    <view class="empty-icon-wrapper">
+      <text class="empty-icon">🎫</text>
+    </view>
+    <text class="empty-state-text">
+      {{currentTab === 'available' ? '暂无可用优惠券' : currentTab === 'used' ? '暂无已使用的优惠券' : '暂无已过期的优惠券'}}
+    </text>
+    <text class="empty-state-desc">快去点单获取更多优惠券吧</text>
+  </view>
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="skeleton coupon-skeleton" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton skeleton-text" style="width: 40%; height: 60rpx;"></view>
+      <view class="skeleton skeleton-text" style="width: 50%; margin-top: 16rpx;"></view>
+    </view>
+  </view>
+
+  <!-- ==================== 底部安全区域 ==================== -->
+  <view class="safe-area-bottom"></view>
+</view>

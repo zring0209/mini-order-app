@@ -1,0 +1,456 @@
+/**
+ * 商品详情页 - 页面样式
+ *
+ * 设计风格：对标喜茶/霸王茶姬
+ * - 大图轮播沉浸式体验
+ * - 胶囊按钮规格选择，选中态品牌色填充
+ * - 加料标签圆角设计，选中态品牌色边框+浅色背景
+ * - 底部操作栏安全区适配
+ * - 价格醒目展示，层次分明
+ */
+
+/* ==================== 页面容器 ==================== */
+.page-product-detail {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 0;
+}
+
+/* ==================== 加载状态 ==================== */
+.detail-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #eeeeee;
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: detailSpin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes detailSpin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* ==================== 顶部商品大图轮播 ==================== */
+.image-swiper-wrap {
+  position: relative;
+  width: 100%;
+  height: 750rpx;
+  background-color: #f0f0f0;
+}
+
+.image-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 图片计数指示器 */
+.image-indicator {
+  position: absolute;
+  bottom: 24rpx;
+  right: 24rpx;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 24rpx;
+  padding: 4rpx 20rpx;
+}
+
+.image-indicator-text {
+  font-size: 22rpx;
+  color: #ffffff;
+}
+
+/* ==================== 商品基本信息区 ==================== */
+.product-info-section {
+  background-color: #ffffff;
+  padding: 32rpx 32rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 价格行 */
+.product-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.product-price-main {
+  display: flex;
+  align-items: baseline;
+}
+
+.product-price-main .price-symbol {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.product-price-main .price-integer {
+  font-size: 52rpx;
+  color: #ff6b35;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sales-text {
+  font-size: 24rpx;
+  color: #bbbbbb;
+}
+
+/* 商品名称行 */
+.product-name-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.product-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.sold-out-tag {
+  background-color: #f0f0f0;
+  color: #999999;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+/* 商品描述 */
+.product-description {
+  font-size: 26rpx;
+  color: #888888;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 标签行 */
+.product-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.product-tag-item {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 159, 28, 0.1) 100%);
+  border-radius: 8rpx;
+  padding: 6rpx 16rpx;
+}
+
+.product-tag-text {
+  font-size: 22rpx;
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+/* ==================== 规格选择区 ==================== */
+.spec-section {
+  background-color: #ffffff;
+  padding: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.spec-group {
+  margin-bottom: 32rpx;
+}
+
+.spec-group:last-child {
+  margin-bottom: 0;
+}
+
+.spec-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.spec-group-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.spec-group-selected {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.spec-group-hint {
+  font-size: 24rpx;
+  color: #bbbbbb;
+}
+
+/* 规格选项 - 胶囊按钮 */
+.spec-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.spec-option {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 72rpx;
+  padding: 0 32rpx;
+  border-radius: 36rpx;
+  background-color: #f7f7f7;
+  border: 2rpx solid transparent;
+  transition: all 0.25s ease;
+}
+
+.spec-option.active {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  border-color: transparent;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 53, 0.3);
+}
+
+.spec-option-text {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.spec-option.active .spec-option-text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.spec-option-price {
+  font-size: 22rpx;
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+.spec-option.active .spec-option-price {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==================== 加料选择区 ==================== */
+.extra-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.extra-option {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background-color: #f7f7f7;
+  border: 2rpx solid #eeeeee;
+  transition: all 0.25s ease;
+}
+
+.extra-option.active {
+  background-color: #fff5ee;
+  border-color: #ff6b35;
+}
+
+.extra-option-text {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.extra-option.active .extra-option-text {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.extra-option-price {
+  font-size: 22rpx;
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+/* ==================== 甜度/温度选择区 ==================== */
+.single-select-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.single-option {
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 16rpx;
+  background-color: #f7f7f7;
+  border: 2rpx solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.single-option.active {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 53, 0.3);
+}
+
+.single-option-text {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.single-option.active .single-option-text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==================== 底部占位 ==================== */
+.bottom-placeholder-detail {
+  height: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+/* ==================== 底部操作栏 ==================== */
+.detail-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  background-color: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.detail-bottom-inner {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  gap: 16rpx;
+}
+
+/* 左侧操作项（收藏/购物车） */
+.bottom-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80rpx;
+  gap: 4rpx;
+}
+
+.cart-icon-wrap {
+  position: relative;
+}
+
+.bottom-action-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.bottom-action-icon.favorited {
+  /* 收藏态 */
+}
+
+.bottom-action-text {
+  font-size: 20rpx;
+  color: #666666;
+}
+
+/* 购物车角标 */
+.cart-badge {
+  position: absolute;
+  top: -12rpx;
+  right: -20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  background-color: #ff4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+.cart-badge-text {
+  font-size: 20rpx;
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* 底部按钮 */
+.bottom-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.bottom-btn:active {
+  opacity: 0.85;
+}
+
+.bottom-btn-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 加入购物车按钮 */
+.add-cart-btn {
+  background: linear-gradient(135deg, #ff9f1c 0%, #ffba4d 100%);
+  box-shadow: 0 4rpx 16rpx rgba(255, 159, 28, 0.3);
+}
+
+/* 立即购买按钮 */
+.buy-now-btn {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8a5c 100%);
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 53, 0.3);
+}
+
+/* 售罄禁用按钮 */
+.disabled-btn {
+  background-color: #cccccc;
+  flex: 1;
+}
+
+/* 加购脉冲动画 */
+.pulse-anim {
+  animation: cartPulse 0.4s ease;
+}
+
+@keyframes cartPulse {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.95); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

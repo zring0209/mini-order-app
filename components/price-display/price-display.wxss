@@ -1,0 +1,71 @@
+/**
+ * 价格展示样式
+ * 符号小字、整数大字、小数小字，形成视觉层次
+ */
+
+/* 价格容器 */
+.price-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+/* ---- 删除线样式（原价） ---- */
+.price-wrap--strike {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary) !important;
+  font-weight: var(--font-weight-normal);
+}
+
+/* ---- 小尺寸 - 用于列表、标签 ---- */
+.price-wrap--sm .price-symbol {
+  font-size: 20rpx;
+  font-weight: var(--font-weight-normal);
+  margin-right: 2rpx;
+}
+
+.price-wrap--sm .price-integer {
+  font-size: 28rpx;
+  font-weight: var(--font-weight-bold);
+}
+
+.price-wrap--sm .price-decimal {
+  font-size: 20rpx;
+  font-weight: var(--font-weight-normal);
+}
+
+/* ---- 中等尺寸 - 默认，用于商品卡片 ---- */
+.price-wrap--md .price-symbol {
+  font-size: 24rpx;
+  font-weight: var(--font-weight-normal);
+  margin-right: 2rpx;
+}
+
+.price-wrap--md .price-integer {
+  font-size: 40rpx;
+  font-weight: var(--font-weight-bold);
+}
+
+.price-wrap--md .price-decimal {
+  font-size: 24rpx;
+  font-weight: var(--font-weight-normal);
+}
+
+/* ---- 大尺寸 - 用于商品详情、底部栏 ---- */
+.price-wrap--lg .price-symbol {
+  font-size: 28rpx;
+  font-weight: var(--font-weight-normal);
+  margin-right: 4rpx;
+}
+
+.price-wrap--lg .price-integer {
+  font-size: 56rpx;
+  font-weight: var(--font-weight-bold);
+}
+
+.price-wrap--lg .price-decimal {
+  font-size: 28rpx;
+  font-weight: var(--font-weight-normal);
+}

@@ -1,0 +1,72 @@
+<!--
+  空状态组件
+  使用方式：
+  <empty-state type="cart" showButton="{{true}}" bind:action="goToMenu" />
+  <empty-state type="network" text="加载失败" buttonText="重试" showButton="{{true}}" bind:action="onRetry" />
+-->
+<view class="empty-state">
+  <!-- 图标区域 - 根据类型显示不同图标 -->
+  <view class="empty-state__icon">
+    <!-- 购物车空状态 -->
+    <block wx:if="{{type === 'cart'}}">
+      <view class="empty-icon empty-icon--cart">
+        <view class="empty-icon__cart-body">
+          <view class="empty-icon__cart-wheel empty-icon__cart-wheel--left"></view>
+          <view class="empty-icon__cart-wheel empty-icon__cart-wheel--right"></view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 订单空状态 -->
+    <block wx:elif="{{type === 'order'}}">
+      <view class="empty-icon empty-icon--order">
+        <view class="empty-icon__order-line"></view>
+        <view class="empty-icon__order-line empty-icon__order-line--short"></view>
+        <view class="empty-icon__order-line"></view>
+      </view>
+    </block>
+
+    <!-- 优惠券空状态 -->
+    <block wx:elif="{{type === 'coupon'}}">
+      <view class="empty-icon empty-icon--coupon">
+        <view class="empty-icon__coupon-left"></view>
+        <view class="empty-icon__coupon-right"></view>
+        <view class="empty-icon__coupon-circle empty-icon__coupon-circle--top"></view>
+        <view class="empty-icon__coupon-circle empty-icon__coupon-circle--bottom"></view>
+      </view>
+    </block>
+
+    <!-- 网络异常 -->
+    <block wx:elif="{{type === 'network'}}">
+      <view class="empty-icon empty-icon--network">
+        <view class="empty-icon__network-signal"></view>
+        <view class="empty-icon__network-line"></view>
+        <view class="empty-icon__network-cross empty-icon__network-cross--h"></view>
+        <view class="empty-icon__network-cross empty-icon__network-cross--v"></view>
+      </view>
+    </block>
+
+    <!-- 搜索无结果 -->
+    <block wx:else>
+      <view class="empty-icon empty-icon--search">
+        <view class="empty-icon__search-circle"></view>
+        <view class="empty-icon__search-handle"></view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 文案区域 -->
+  <text class="empty-state__text">{{displayText}}</text>
+
+  <!-- 操作按钮 -->
+  <view
+    wx:if="{{showButton && displayButtonText}}"
+    class="empty-state__btn"
+    hover-class="empty-state__btn--active"
+    hover-start-time="20"
+    hover-stay-time="60"
+    bindtap="onAction"
+  >
+    <text class="empty-state__btn-text">{{displayButtonText}}</text>
+  </view>
+</view>

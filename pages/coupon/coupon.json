@@ -1,0 +1,8 @@
+/**
+ * 优惠券页 - 页面配置
+ * 导航栏标题"优惠券"
+ */
+{
+  "usingComponents": {},
+  "navigationStyle": "custom"
+}

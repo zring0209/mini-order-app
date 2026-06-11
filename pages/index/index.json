@@ -1,0 +1,10 @@
+/**
+ * 首页 - 页面配置
+ * 启用下拉刷新，设置导航栏标题
+ */
+{
+  "navigationBarTitleText": "点单",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

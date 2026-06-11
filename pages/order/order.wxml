@@ -1,0 +1,137 @@
+<!--
+  订单列表页 - 模板
+  Tab 状态筛选 + 订单卡片列表 + 操作按钮
+-->
+<wxs src="./order.wxs" module="utils" />
+
+<view class="order-page">
+  <!-- ==================== Tab 导航栏 ==================== -->
+  <view class="tab-nav">
+    <scroll-view class="tab-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="tab-list">
+        <view
+          class="tab-item {{currentTab === item.key ? 'tab-active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="key"
+          bindtap="onTabChange"
+          data-tab="{{item.key}}"
+          data-index="{{index}}"
+        >
+          <text class="tab-text">{{item.name}}</text>
+          <view class="tab-indicator" wx:if="{{currentTab === item.key}}"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- ==================== 空状态 ==================== -->
+  <view class="empty-state" wx:elif="{{isEmpty}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon-text">&#x1F4E6;</text>
+    </view>
+    <text class="empty-state-text">暂无订单</text>
+    <text class="empty-state-desc" wx:if="{{currentTab !== 'all'}}">
+      没有{{currentTab}}的订单
+    </text>
+    <view class="empty-action" bindtap="onGoMenu">
+      <text>去点单</text>
+    </view>
+  </view>
+
+  <!-- ==================== 订单列表 ==================== -->
+  <view class="order-list" wx:else>
+    <view
+      class="order-card slide-up"
+      wx:for="{{orderList}}"
+      wx:key="id"
+      bindtap="onOrderTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 订单头部：门店 + 状态 -->
+      <view class="order-header">
+        <view class="order-store ellipsis">
+          <text class="store-icon-small">&#x1F3EA;</text>
+          <text>{{item.storeInfo.name}}</text>
+        </view>
+        <view class="order-status status-{{utils.getStatusClass(item.status)}}">
+          {{item.status}}
+        </view>
+      </view>
+
+      <!-- 商品缩略列表 -->
+      <view class="order-items-preview">
+        <view class="preview-item" wx:for="{{item.items}}" wx:for-item="product" wx:key="productId">
+          <view class="preview-image-wrap">
+            <image class="preview-image" src="{{product.image}}" mode="aspectFill" lazy-load />
+          </view>
+          <view class="preview-info">
+            <text class="preview-name ellipsis">{{product.name}}</text>
+            <view class="preview-specs" wx:if="{{product.specs || product.sweetness || product.temperature}}">
+              <text class="preview-spec-text">
+                <block wx:if="{{product.specs}}">{{product.specs['规格'] || ''}}</block>
+                <block wx:if="{{product.sweetness}}"> / {{product.sweetness}}</block>
+                <block wx:if="{{product.temperature}}"> / {{product.temperature}}</block>
+              </text>
+            </view>
+          </view>
+          <view class="preview-right">
+            <text class="preview-quantity">x{{product.quantity}}</text>
+            <text class="preview-price">¥{{product.totalPrice}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 订单底部：合计 + 时间 + 操作 -->
+      <view class="order-footer">
+        <view class="order-summary">
+          <text class="order-time">{{item.createdAt}}</text>
+          <view class="order-total">
+            <text class="total-count">共{{item.items.length}}件</text>
+            <text class="total-label">合计：</text>
+            <text class="total-price">¥{{item.totalPrice}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮区 -->
+        <view class="order-actions" catchtap>
+          <!-- 待支付：取消 + 继续支付 -->
+          <block wx:if="{{item.status === '待支付'}}">
+            <view class="action-btn btn-cancel" catchtap="onCancelOrder" data-id="{{item.id}}">取消订单</view>
+            <view class="action-btn btn-primary-sm" catchtap="onPayOrder" data-id="{{item.id}}">继续支付</view>
+          </block>
+          <!-- 待取餐：确认取餐 -->
+          <block wx:elif="{{item.status === '待取餐'}}">
+            <view class="action-btn btn-primary-sm" catchtap="onConfirmPickup" data-id="{{item.id}}">确认取餐</view>
+          </block>
+          <!-- 已完成：再来一单 + 删除 -->
+          <block wx:elif="{{item.status === '已完成'}}">
+            <view class="action-btn btn-cancel" catchtap="onDeleteOrder" data-id="{{item.id}}">删除</view>
+            <view class="action-btn btn-primary-sm" catchtap="onReorder" data-id="{{item.id}}">再来一单</view>
+          </block>
+          <!-- 已取消：删除 -->
+          <block wx:elif="{{item.status === '已取消'}}">
+            <view class="action-btn btn-cancel" catchtap="onDeleteOrder" data-id="{{item.id}}">删除订单</view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{loadingMore}}">
+      <view class="loading-spinner small"></view>
+      <text class="load-more-text">加载中...</text>
+    </view>
+    <view class="load-more" wx:elif="{{!hasMore && orderList.length > 0}}">
+      <text class="load-more-text">没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区占位 -->
+  <view class="safe-bottom-space"></view>
+</view>

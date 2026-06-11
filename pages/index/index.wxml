@@ -1,0 +1,242 @@
+<!--
+  首页 - 页面结构
+  门店选择器 / Banner轮播 / 功能入口 / 推荐商品 / 热门榜单 / 购物车悬浮栏
+-->
+
+<view class="page-index">
+
+  <!-- ==================== 顶部门店选择器 ==================== -->
+  <view class="store-selector" bindtap="onStoreTap">
+    <view class="store-info">
+      <view class="store-name-row">
+        <text class="store-name">{{currentStore.name || '选择门店'}}</text>
+        <text class="store-status {{currentStore.status === '营业中' ? 'status-open' : 'status-closed'}}">
+          {{currentStore.status || ''}}
+        </text>
+      </view>
+      <text class="store-distance" wx:if="{{currentStore.distance}}">
+        距您 {{currentStore.distance}}km · {{currentStore.businessHours}}
+      </text>
+    </view>
+    <view class="store-arrow">
+      <text class="arrow-icon">›</text>
+    </view>
+  </view>
+
+  <!-- ==================== Banner 轮播 ==================== -->
+  <view class="banner-section" wx:if="{{banners.length > 0}}">
+    <swiper
+      class="banner-swiper"
+      indicator-dots="{{false}}"
+      autoplay="{{true}}"
+      interval="{{4000}}"
+      circular="{{true}}"
+      duration="{{500}}"
+      bindchange="onSwiperChange"
+    >
+      <swiper-item
+        wx:for="{{banners}}"
+        wx:key="id"
+      >
+        <view
+          class="banner-item"
+          style="background-color: {{item.bgColor || '#ff6b35'}}"
+          data-index="{{index}}"
+          bindtap="onBannerTap"
+        >
+          <view class="banner-content">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">{{item.subtitle}}</text>
+          </view>
+          <!-- Banner 图片区域 -->
+          <image
+            class="banner-image"
+            src="{{item.image}}"
+            mode="aspectFill"
+            lazy-load="{{true}}"
+          />
+        </view>
+      </swiper-item>
+    </swiper>
+    <!-- 自定义指示器 -->
+    <view class="banner-indicators">
+      <view
+        wx:for="{{banners}}"
+        wx:key="id"
+        class="indicator-dot {{swiperCurrent === index ? 'active' : ''}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- ==================== 功能入口区 ==================== -->
+  <view class="function-section">
+    <view
+      class="function-item"
+      wx:for="{{functionEntries}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onFunctionEntryTap"
+    >
+      <view class="function-icon-wrap">
+        <text class="function-icon">{{item.icon}}</text>
+      </view>
+      <text class="function-name">{{item.name}}</text>
+      <text class="function-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- ==================== 推荐商品区 ==================== -->
+  <view class="section recommend-section" wx:if="{{recommendProducts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-title-icon"></view>
+        <text class="section-title">为你推荐</text>
+      </view>
+      <text class="section-more" bindtap="onViewAllHot">更多 ›</text>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="recommend-list">
+        <view
+          class="recommend-card"
+          wx:for="{{recommendProducts}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onRecommendProductTap"
+        >
+          <!-- 商品图片 -->
+          <view class="recommend-image-wrap">
+            <image
+              class="recommend-image"
+              src="{{item.image}}"
+              mode="aspectFill"
+              lazy-load="{{true}}"
+            />
+            <!-- 新品标签 -->
+            <view class="tag-new" wx:if="{{item.tags[0] === '新品'}}">新品</view>
+          </view>
+          <!-- 商品信息 -->
+          <view class="recommend-info">
+            <text class="recommend-name ellipsis">{{item.name}}</text>
+            <text class="recommend-desc ellipsis">{{item.description}}</text>
+            <view class="recommend-bottom">
+              <view class="recommend-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-integer">{{item.price}}</text>
+              </view>
+              <view
+                class="add-cart-btn"
+                data-id="{{item.id}}"
+                catchtap="onRecommendAddCart"
+              >
+                <text class="add-icon">+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ==================== 热门榜单区 ==================== -->
+  <view class="section hot-section" wx:if="{{hotProducts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-title-icon hot-icon"></view>
+        <text class="section-title">热门榜单</text>
+      </view>
+      <text class="section-more" bindtap="onViewAllHot">全部 ›</text>
+    </view>
+    <view class="hot-list">
+      <view
+        class="hot-item"
+        wx:for="{{hotProducts}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onHotProductTap"
+      >
+        <!-- 排名 -->
+        <view class="hot-rank {{index < 3 ? 'hot-rank-top' : ''}}">
+          <text class="rank-text">{{index + 1}}</text>
+        </view>
+        <!-- 商品图片 -->
+        <view class="hot-image-wrap">
+          <image
+            class="hot-image"
+            src="{{item.image}}"
+            mode="aspectFill"
+            lazy-load="{{true}}"
+          />
+        </view>
+        <!-- 商品信息 -->
+        <view class="hot-info">
+          <text class="hot-name ellipsis">{{item.name}}</text>
+          <text class="hot-desc ellipsis">{{item.description}}</text>
+          <view class="hot-meta">
+            <text class="hot-sales">月售 {{item.salesCount > 9999 ? (item.salesCount / 10000).toFixed(1) + 'w' : item.salesCount}}</text>
+            <view class="hot-tags">
+              <text
+                class="hot-tag"
+                wx:for="{{item.tags}}"
+                wx:for-item="tag"
+                wx:key="*this"
+              >{{tag}}</text>
+            </view>
+          </view>
+        </view>
+        <!-- 价格和加购 -->
+        <view class="hot-right">
+          <view class="hot-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-integer-sm">{{item.price}}</text>
+          </view>
+          <view
+            class="add-cart-btn-sm"
+            data-id="{{item.id}}"
+            catchtap="onHotAddCart"
+          >
+            <text class="add-icon-sm">+</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 底部占位（购物车悬浮栏高度） ==================== -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- ==================== 购物车悬浮栏 ==================== -->
+  <view class="cart-float-bar safe-area-bottom" bindtap="onCartTap">
+    <view class="cart-float-inner">
+      <!-- 购物车图标 -->
+      <view class="cart-icon-wrap">
+        <view class="cart-icon">
+          <text class="cart-icon-text">🛒</text>
+        </view>
+        <!-- 数量角标 -->
+        <view class="cart-badge" wx:if="{{cartCount > 0}}">
+          <text class="cart-badge-text">{{cartCount > 99 ? '99+' : cartCount}}</text>
+        </view>
+      </view>
+      <!-- 价格信息 -->
+      <view class="cart-price-info" wx:if="{{cartCount > 0}}">
+        <view class="cart-total-price">
+          <text class="cart-price-symbol">¥</text>
+          <text class="cart-price-num">{{cartTotal}}</text>
+        </view>
+        <text class="cart-price-hint">另需配送费 ¥0</text>
+      </view>
+      <text class="cart-empty-hint" wx:else>购物车是空的</text>
+      <!-- 去结算按钮 -->
+      <view class="cart-go-btn {{cartCount > 0 ? 'active' : ''}}" wx:if="{{cartCount > 0}}">
+        <text class="cart-go-text">去结算</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+</view>

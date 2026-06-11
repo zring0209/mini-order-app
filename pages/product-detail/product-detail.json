@@ -1,0 +1,8 @@
+/**
+ * 商品详情页 - 页面配置
+ * 自定义导航栏标题
+ */
+{
+  "navigationBarTitleText": "商品详情",
+  "usingComponents": {}
+}

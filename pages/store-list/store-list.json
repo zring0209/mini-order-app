@@ -1,0 +1,8 @@
+/**
+ * 门店列表页 - 页面配置
+ * 导航栏标题"选择门店"
+ */
+{
+  "usingComponents": {},
+  "navigationStyle": "custom"
+}

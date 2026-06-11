@@ -1,0 +1,33 @@
+<!--
+  数量选择器组件
+  使用方式：
+  <quantity-selector value="{{count}}" min="{{1}}" max="{{99}}" size="md" bind:change="onQuantityChange" />
+-->
+<view class="qty-selector qty-selector--{{size}}">
+  <!-- 减号按钮 -->
+  <view
+    class="qty-btn qty-btn--minus {{minusDisabled ? 'qty-btn--disabled' : ''}}"
+    hover-class="qty-btn--minus-active"
+    hover-start-time="20"
+    hover-stay-time="60"
+    bindtap="onMinus"
+  >
+    <text class="qty-btn__icon">-</text>
+  </view>
+
+  <!-- 数量显示 -->
+  <view class="qty-value">
+    <text class="qty-value__text">{{currentValue}}</text>
+  </view>
+
+  <!-- 加号按钮 -->
+  <view
+    class="qty-btn qty-btn--plus {{plusDisabled ? 'qty-btn--disabled' : ''}}"
+    hover-class="qty-btn--plus-active"
+    hover-start-time="20"
+    hover-stay-time="60"
+    bindtap="onPlus"
+  >
+    <text class="qty-btn__icon">+</text>
+  </view>
+</view>
